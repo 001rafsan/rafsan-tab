@@ -1,46 +1,51 @@
-# RafsanTab 3D — Watch24BD Capsule Chrome New Tab
+# RafsanTab 3D — Watch24BD Capsule New Tab Extension
 
-A custom 3D depth-effect **Chrome Manifest V3** New Tab extension featuring a crisp **Watch24BD capsule UI**, local **Montserrat** variable typography, dual **Chill / Work** worlds with the giant clock tucked **behind** real foreground mountain cutouts, swaying Japanese sakura petals, built-in ambient chimes + custom YouTube link audio, a Quick AI Chat drawer, and smooth spring animations inherited from [BetterTab](https://github.com/rahul-codes-insta/better-tab).
+A customized, 3D depth-aware Chrome New Tab extension (Manifest V3) featuring a **Watch24BD-inspired capsule UI**, `Montserrat` typography, real **clock-behind-landscape** foreground cutout masks, swaying sakura petals, ambient Japanese wind chimes with custom YouTube audio playback, and a quick AI Chat drawer.
 
----
-
-## Previews
-
-### Chill Mode — Kyoto Peach (Depth Clock Behind Mount Fuji)
-![RafsanTab Chill Mode — Kyoto Peach](assets/preview-chill.png)
-
-### Work Mode — Big Sur Coast (Depth Clock Behind Pacific Ridge)
-![RafsanTab Work Mode — Big Sur Coast](assets/preview-work.png)
+Built on top of the open-source [BetterTab](https://github.com/rahul-codes-insta/better-tab) architecture.
 
 ---
 
-## Key Features
+## Live Previews
 
-- **True Depth-Effect Clock:** Giant `Montserrat` variable-weight clock tucked cleanly behind custom RGBA foreground cutouts (`Mount Fuji` in Chill mode, `Big Sur Coast` in Work mode).
-- **3D Spatial Depth & Tactile Motion:** Multi-layer mouse-tracking parallax (`#wallBg`, `.time`, `#wallFg`), 3D perspective capsule hover tilt, spring click ripples, and FLIP dock transitions.
-- **Rearranged V2 Capsule Layout:**
-  - **Left Vertical Capsule Dock:** Pinned app shortcuts, quick notes, settings, and add-app button.
-  - **Top-Left Status & Date Capsule:** Active workspace badge (`CHILL SPACE` / `FOCUS STUDIO`), live date, scene label, and ambient status dot.
-  - **Top-Right Control Strip:** `Chill | Work` spring mode toggle, `✦ AI Chat` quick drawer, Widgets toggle, and Night mode toggle.
-  - **Bottom-Left Ambient Sound & YouTube Capsule:** Built-in Hirajoshi pentatonic wind-chime + gentle breeze Web Audio synthesizer, animated equalizer bars, and a **YouTube** button to save and play any custom ambient YouTube link locally.
-  - **Bottom-Right Category Strip & Animated Search:** Filter pills (`All Apps`, `AI Studio`, `Dev & Git`, `Design`, `Watch24 Admin`) above BetterTab's spring-expanding Search capsule.
-- **Quick AI Chat Drawer:** Launch prompts directly into **ChatGPT**, **Claude**, **Gemini**, or **Perplexity** from any new tab.
-- **Privacy-First & Local:** All settings, saved YouTube URLs, and app tiles stay locally in your browser (`localStorage` / Chrome extension storage) with zero analytics or tracking.
+### Chill Mode — Kyoto Peach (Mount Fuji & Sakura)
+![Chill Mode — Kyoto Peach](assets/preview-chill.png)
+
+### Work Mode — Big Sur Coast (Pacific Ocean Dusk)
+![Work Mode — Big Sur Coast](assets/preview-work.png)
 
 ---
 
-## Install in Chrome (1 Minute)
+## Highlights & Features
 
-1. Download or clone this repository (or extract the release ZIP) to a permanent folder on your computer.
-2. Open Chrome and navigate to `chrome://extensions`.
-3. Enable **Developer mode** (top-right toggle).
-4. Click **Load unpacked** and select the `rafsan-tab` folder.
-5. Open a new tab to enjoy **RafsanTab 3D**.
+- **Watch24BD Capsule Aesthetic & Typography** — Solid obsidian active pills, porcelain/peach floating capsules, emerald live indicators, and local `Montserrat` webfont rendering.
+- **True Depth-Effect Clock** — Oversized clock positioned behind custom RGBA foreground masks (`wall-chill-peach-fg.webp` for Mount Fuji and `wall-work-coast-fg.webp` for Big Sur Ridge).
+- **3D Spatial Depth & Tactile Motion** — Multi-layer mouse-tracking parallax across background, clock, and foreground planes, 3D capsule tilt on hover, and tactile spring click ripples.
+- **Japanese Chill Ambient Sound + YouTube Link Player** — Built-in Web Audio Hirajoshi pentatonic wind chimes and gentle breeze loop, plus a saved custom YouTube audio link input directly in the bottom-left capsule.
+- **Swaying Sakura Petals** — Soft animated SVG petals drifting gently across Chill mode.
+- **Quick 3D AI Chat Drawer** — One-click capsule prompt launcher for ChatGPT, Claude, Gemini, and Perplexity.
+- **Rearranged Floating Layout** — Left vertical capsule dock, top-left workspace/weather status pill, top-right `Chill | Work` toggle + `AI Chat` + Widgets + Night controls, bottom-left ambient sound capsule, and bottom-right category filter pills above BetterTab's spring-animated Search bar.
+- **BetterTab Core Features** — Animated search bar with engine switching, FLIP spring motion, customizable apps, notes, weather, widgets, and Continue Watching support.
 
-> **Tip (Custom Chill Music):** Click the **YouTube** pill in the bottom-left sound capsule, paste any YouTube video or lofi/ambient link, and click **Save** — it stays remembered across tabs.
+---
+
+## Installation (Chrome / Edge / Brave — MV3)
+
+1. Clone this repo or extract the extension zip folder to a permanent location (for example, `rafsan-tab`).
+2. Open `chrome://extensions` in your browser and turn **Developer mode** **ON** (top-right toggle).
+3. Click **Load unpacked** and select the `rafsan-tab` folder.
+
+Open a new tab to enjoy **RafsanTab 3D**.
+
+---
+
+## Customizing Your Chill Audio
+
+Click the **YouTube** button inside the bottom-left ambient sound capsule, paste any YouTube video/music link, and press **Save**. Your link is stored locally in `localStorage` and plays when you hit the play button.
 
 ---
 
 ## Credits & License
 
-Built on top of the open-source [BetterTab](https://github.com/rahul-codes-insta/better-tab) Chrome extension (MIT License). All original BetterTab animation engines, search, widgets, and settings modules are retained and extended with custom **Watch24BD capsule styling**, local **Montserrat** typography, **3D parallax & ambient audio**, and custom depth-masked wallpapers.
+- Customized and redesigned by **001rafsan** ([rafsan01.me](https://rafsan01.me)).
+- Based on **[BetterTab](https://github.com/rahul-codes-insta/better-tab)** under the **MIT License**.
