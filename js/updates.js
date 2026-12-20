@@ -1,4 +1,4 @@
-// "A new version is out": once a day BetterTab asks GitHub for the latest release and, when it's
+// "A new version is out": once a day RafsanTab 3D asks GitHub for the latest release and, when it's
 // newer than the version installed, the new tab shows a small notice with What's new and Download.
 // It can only tell you: an extension loaded with "Load unpacked" isn't updated by the browser.
 //
@@ -11,15 +11,15 @@ export const REPO = '001rafsan/rafsan-tab';
 const API = `https://api.github.com/repos/${REPO}/releases/latest`;
 const PAGES = `https://github.com/${REPO}/releases`;
 // The zip this repository publishes. v1 installs whichever asset is named like a zip and
-// listed first; that release file is BetterTab.zip. Ask for it by name so a second zip
+// listed first; that release file is RafsanTab 3D.zip. Ask for it by name so a second zip
 // uploaded ahead of it is not what gets installed.
 export const RELEASE_ZIP = 'RafsanTab.zip';
 const zipFileName = (u) => {
   try { return new URL(u).pathname.split('/').pop().toLowerCase(); } catch { return ''; }
 };
-// Update now installs only BetterTab.zip from this repository's own releases, never another address.
+// Update now installs only RafsanTab 3D.zip from this repository's own releases, never another address.
 export const isReleaseZip = (u) => typeof u === 'string' && u.startsWith(`${PAGES}/download/`) && zipFileName(u) === RELEASE_ZIP.toLowerCase();
-/** The BetterTab.zip download on a GitHub release, or null when that asset isn't there. */
+/** The RafsanTab 3D.zip download on a GitHub release, or null when that asset isn't there. */
 export function pickReleaseZip(assets) {
   const want = RELEASE_ZIP.toLowerCase();
   for (const a of assets || []) {
@@ -34,7 +34,7 @@ function clean(rel) {
   if (!rel || typeof rel !== 'object' || !VERSION.test(String(rel.version || ''))) return null;
   return {
     version: String(rel.version),
-    title: String(rel.title || `BetterTab ${rel.version}`).slice(0, 80),
+    title: String(rel.title || `RafsanTab 3D ${rel.version}`).slice(0, 80),
     notes: isReleasePage(rel.notes) ? rel.notes : PAGES,
     download: isReleaseZip(rel.download) ? rel.download : (isReleasePage(rel.download) ? rel.download : PAGES),
   };

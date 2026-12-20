@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RafsanTab 3D</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="pop-card">
+    <div class="pop-row pop-head">
+      <div>
+        <div class="pop-title">RafsanTab 3D</div>
+        <div class="pop-sub" id="statusText">Active on New Tab</div>
+      </div>
+      <label class="pop-switch" aria-label="Toggle RafsanTab 3D ON or OFF">
+        <input type="checkbox" id="toggleEnabled" checked>
+        <span class="pop-slider"></span>
+      </label>
+    </div>
+
+    <div class="pop-divider"></div>
+
+    <div class="pop-row pop-modes">
+      <span class="pop-label">Default Vibe</span>
+      <div class="pop-pills">
+        <button type="button" class="pop-pill" data-mode="chill">Chill</button>
+        <button type="button" class="pop-pill" data-mode="work">Work</button>
+      </div>
+    </div>
+
+    <div class="pop-divider"></div>
+
+    <div class="pop-row pop-actions">
+      <button type="button" class="pop-cta" id="openTabBtn">Open New Tab ↗</button>
+    </div>
+  </main>
+  <script src="js/popup.js"></script>
+</body>
+</html>

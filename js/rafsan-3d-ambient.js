@@ -1,13 +1,21 @@
-// RafsanTab × Watch24BD 3D Parallax, Tilt, Click Ripples, Swaying Sakura Petals,
-// Quick AI Chat Launcher & Ambient YouTube / Web Audio Sound Engine (MV3 CSP safe).
+// RafsanTab 3D — Multi-Layer 3D Parallax, Dynamic Recent Apps Bar, Tactile Click & Transition
+// Animations, Swaying Sakura Petals, Quick AI Chat & Ambient Sound Engine (MV3 CSP safe).
 
 const YT_KEY = 'rafsantab:ytUrl';
+const RECENT_KEY = 'rafsantab:recentSites:v1';
 const AI_URLS = {
   chatgpt: (q) => q ? `https://chatgpt.com/?q=${encodeURIComponent(q)}` : 'https://chatgpt.com/',
   claude: (q) => q ? `https://claude.ai/new?q=${encodeURIComponent(q)}` : 'https://claude.ai/new',
   gemini: () => 'https://gemini.google.com/app',
   perplexity: (q) => q ? `https://www.perplexity.ai/search?q=${encodeURIComponent(q)}` : 'https://www.perplexity.ai/',
 };
+
+const FALLBACK_RECENTS = [
+  { title: 'YouTube', url: 'https://www.youtube.com/' },
+  { title: 'ChatGPT', url: 'https://chatgpt.com/' },
+  { title: 'GitHub', url: 'https://github.com/' },
+  { title: 'Gmail', url: 'https://mail.google.com/' },
+];
 
 function updateModeCopy(mode) {
   const isWork = mode === 'work';
@@ -17,14 +25,18 @@ function updateModeCopy(mode) {
   const trackTitle = document.getElementById('rtTrackTitle');
   const statusDate = document.getElementById('rtStatusDate');
   if (spaceTag) spaceTag.textContent = isWork ? 'FOCUS STUDIO' : 'CHILL SPACE';
-  if (cityPill) cityPill.textContent = isWork ? 'Big Sur Coast' : 'Kyoto Breeze';
+  if (cityPill) cityPill.textContent = isWork ? 'Alpine Coast' : 'Kyoto Breeze';
   if (liveText) liveText.textContent = isWork ? 'Deep Focus Sync' : 'Petals & Sound Ready';
-  if (trackTitle) trackTitle.textContent = isWork ? 'Pacific Coast · Deep Focus' : 'Japanese Chill · Gentle Breeze';
+  if (trackTitle) trackTitle.textContent = isWork ? 'Alpine Coast · Deep Focus' : 'Japanese Chill · Gentle Breeze';
   if (statusDate) {
     statusDate.textContent = new Date().toLocaleDateString('en-US', {
       weekday: 'long', month: 'long', day: 'numeric',
     });
   }
+  // Smooth mode crossfade transition
+  document.body.classList.add('rt-mode-transition');
+  clearTimeout(window.__rtModeT);
+  window.__rtModeT = setTimeout(() => document.body.classList.remove('rt-mode-transition'), 520);
 }
 
 /* ---- 1. Swaying Japanese Sakura Petals & Maple Leaves ---- */
@@ -76,7 +88,6 @@ function init3DParallax() {
   };
   requestAnimationFrame(tick);
 
-  // Subtle 3D tilt on floating capsules
   const bindTilt = (sel) => {
     document.querySelectorAll(sel).forEach((el) => {
       el.addEventListener('pointermove', (e) => {
@@ -91,20 +102,28 @@ function init3DParallax() {
   bindTilt('.rt-top-status, .rt-sound-pill');
 }
 
-/* ---- 3. Tactile Click Ripple Animation ---- */
+/* ---- 3. Juicy Tactile Click Ripple & Spring Pop Animation ---- */
 function initClickRipple() {
   document.addEventListener('pointerdown', (e) => {
-    const target = e.target.closest('button, a, .tile, .rt-cat-pill, .rt-ai-btn');
+    const target = e.target.closest('button, a, .tile, .rt-recent-pill, .rt-ai-btn, .sr-bar');
     if (!target) return;
+
+    // Expanding luminous ripple
     const wave = document.createElement('span');
     wave.className = 'rt-ripple';
-    const size = Math.max(46, Math.min(110, Math.max(target.offsetWidth, target.offsetHeight) * 1.1));
+    const size = Math.max(54, Math.min(130, Math.max(target.offsetWidth, target.offsetHeight) * 1.15));
     wave.style.width = `${size}px`;
     wave.style.height = `${size}px`;
     wave.style.left = `${e.clientX}px`;
     wave.style.top = `${e.clientY}px`;
     document.body.appendChild(wave);
     wave.addEventListener('animationend', () => wave.remove());
+
+    // Tactile spring pop class
+    target.classList.remove('rt-click-pop');
+    void target.offsetWidth;
+    target.classList.add('rt-click-pop');
+    setTimeout(() => target.classList.remove('rt-click-pop'), 380);
   }, { passive: true });
 }
 
@@ -136,6 +155,8 @@ function initAiDrawer() {
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
     const url = (AI_URLS[activeAi] || AI_URLS.chatgpt)(input.value.trim());
+    const label = activeAi.charAt(0).toUpperCase() + activeAi.slice(1);
+    recordRecentSite(label, url);
     window.open(url, '_blank', 'noopener');
     input.value = '';
     toggle(false);
@@ -191,7 +212,6 @@ function initAmbientSound() {
     masterGain.gain.value = 0.22;
     masterGain.connect(audioCtx.destination);
 
-    // Gentle filtered breeze noise
     const bufSize = audioCtx.sampleRate * 2;
     const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
     const data = buf.getChannelData(0);
@@ -215,7 +235,6 @@ function initAmbientSound() {
     bgGain.connect(masterGain);
     noiseNode.start();
 
-    // Soft Japanese Hirajoshi pentatonic wind chimes
     const freqs = [293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
     const chime = () => {
       if (!audioCtx) return;
@@ -283,37 +302,127 @@ function initAmbientSound() {
   });
 }
 
-/* ---- 6. Watch24BD Category Filter Pills ---- */
-function initCategoryStrip() {
-  const pills = document.querySelectorAll('#rtCatStrip .rt-cat-pill');
-  const groups = {
-    ai: /chatgpt|claude|gemini|perplexity|ai/i,
-    dev: /github|vercel|cloudflare|stack|code|git|admin/i,
-    design: /figma|dribbble|canva|framer|design|behance/i,
+/* ---- 6. Dynamic Recent Used Sites Capsule Strip ---- */
+function cleanHostLabel(url, fallbackTitle) {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.replace(/^www\./, '').split('.')[0];
+    if (fallbackTitle && fallbackTitle.trim().length > 0 && fallbackTitle.trim().length <= 14) {
+      return fallbackTitle.trim();
+    }
+    return host.charAt(0).toUpperCase() + host.slice(1);
+  } catch {
+    return (fallbackTitle || 'Site').slice(0, 14);
+  }
+}
+
+function readStoredRecents() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+    if (Array.isArray(raw)) return raw.filter((x) => x && x.url);
+  } catch {}
+  return [];
+}
+
+function recordRecentSite(title, url) {
+  if (!url || !/^https?:\/\//i.test(url)) return;
+  const norm = (u) => {
+    try { return new URL(u).origin; } catch { return u; }
   };
-  pills.forEach((p) => {
-    p.addEventListener('click', () => {
-      const cat = p.dataset.cat;
-      if (cat === 'watch24') {
-        window.open('https://watch24bd.com/admin/dashboard', '_blank', 'noopener');
-        return;
-      }
-      pills.forEach((x) => x.classList.toggle('active', x === p));
-      const tiles = document.querySelectorAll('#track .tile');
-      tiles.forEach((t) => {
-        const label = (t.getAttribute('title') || t.getAttribute('aria-label') || t.textContent || '');
-        if (cat === 'all') {
-          t.classList.remove('rt-dimmed', 'rt-highlight');
-        } else if (groups[cat]?.test(label)) {
-          t.classList.remove('rt-dimmed');
-          t.classList.add('rt-highlight');
-        } else {
-          t.classList.remove('rt-highlight');
-          t.classList.add('rt-dimmed');
-        }
-      });
-    });
+  const key = norm(url);
+  const next = [{ title: cleanHostLabel(url, title), url }, ...readStoredRecents().filter((x) => norm(x.url) !== key)].slice(0, 8);
+  localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+  renderRecentStrip(next);
+}
+
+function faviconUrlFor(url) {
+  if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.id) {
+    return `${chrome.runtime.getURL('/_favicon/')}?pageUrl=${encodeURIComponent(url)}&size=32`;
+  }
+  return '';
+}
+
+function renderRecentStrip(items) {
+  const strip = document.getElementById('rtRecentStrip');
+  if (!strip) return;
+  const list = (items && items.length ? items : FALLBACK_RECENTS).slice(0, 4);
+  strip.innerHTML = '';
+
+  const badge = document.createElement('span');
+  badge.className = 'rt-recent-badge';
+  badge.innerHTML = '<span class="rt-mini-emerald"></span>Recent';
+  strip.appendChild(badge);
+
+  const sep = document.createElement('span');
+  sep.className = 'rt-recent-sep';
+  strip.appendChild(sep);
+
+  list.forEach((item, idx) => {
+    const a = document.createElement('a');
+    a.className = 'rt-recent-pill';
+    a.href = item.url;
+    a.rel = 'noopener';
+    a.title = item.url;
+    a.style.setProperty('--i', String(idx));
+
+    const fav = faviconUrlFor(item.url);
+    const label = cleanHostLabel(item.url, item.title);
+    if (fav) {
+      const img = document.createElement('img');
+      img.className = 'rt-recent-ico';
+      img.src = fav;
+      img.alt = '';
+      img.onerror = () => img.remove();
+      a.appendChild(img);
+    } else {
+      const dot = document.createElement('span');
+      dot.className = 'rt-recent-mono';
+      dot.textContent = label.charAt(0).toUpperCase();
+      a.appendChild(dot);
+    }
+
+    const txt = document.createElement('span');
+    txt.textContent = label;
+    a.appendChild(txt);
+
+    a.addEventListener('click', () => recordRecentSite(label, item.url));
+    strip.appendChild(a);
   });
+}
+
+function initDynamicRecents() {
+  const stored = readStoredRecents();
+  const mergeUnique = (primary, secondary) => {
+    const seen = new Set();
+    const out = [];
+    for (const item of [...primary, ...secondary]) {
+      if (!item || !item.url || !/^https?:\/\//i.test(item.url)) continue;
+      let key = item.url;
+      try { key = new URL(item.url).origin; } catch {}
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ title: cleanHostLabel(item.url, item.title), url: item.url });
+      if (out.length >= 4) break;
+    }
+    return out;
+  };
+
+  // Track clicks on any dock app tile so recent apps update dynamically!
+  document.addEventListener('click', (e) => {
+    const tile = e.target.closest('#track a.tile');
+    if (!tile || !tile.href) return;
+    const label = tile.getAttribute('title') || tile.getAttribute('aria-label') || tile.textContent || '';
+    recordRecentSite(label, tile.href);
+  }, true);
+
+  if (typeof chrome !== 'undefined' && chrome.topSites && chrome.topSites.get) {
+    chrome.topSites.get((sites) => {
+      const merged = mergeUnique(stored, Array.isArray(sites) ? sites : FALLBACK_RECENTS);
+      renderRecentStrip(merged.length ? merged : FALLBACK_RECENTS);
+    });
+  } else {
+    renderRecentStrip(mergeUnique(stored, FALLBACK_RECENTS));
+  }
 }
 
 function init() {
@@ -324,7 +433,7 @@ function init() {
   initClickRipple();
   initAiDrawer();
   initAmbientSound();
-  initCategoryStrip();
+  initDynamicRecents();
 
   window.addEventListener('rafsantab:mode', (e) => updateModeCopy(e.detail));
 }

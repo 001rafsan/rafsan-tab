@@ -47,7 +47,7 @@ const DEFAULT_SETTINGS = {
   watchHotstar: true,      // Keep watching: JioHotstar
   modesOn: true,           // false = one mode: no Chill/Work switcher
   splitModes: false,       // "Separate setups": Chill and Work keep their own settings
-  updateCheck: true,       // once a day, ask GitHub whether a newer BetterTab is out
+  updateCheck: true,       // once a day, ask GitHub whether a newer RafsanTab 3D is out
   weatherOn: false,        // off until you turn it on (it needs a location)
   weatherUnit: 'celsius',  // 'celsius' | 'fahrenheit'
   weatherLoc: null,        // null = not set yet, { auto: true } = my location, else a city { name, lat, lon }
@@ -1702,7 +1702,7 @@ const SETTINGS = [
     id: 'about',
     title: 'About',
     icon: ICON.about,
-    summary: () => `BetterTab ${appVersion}${updateFound ? ` · ${updateFound.version} is out` : ''}`,
+    summary: () => `RafsanTab 3D ${appVersion}${updateFound ? ` · ${updateFound.version} is out` : ''}`,
     items: [
       {
         type: 'toggle', key: 'updateCheck', label: 'Tell me about new versions',
@@ -1716,7 +1716,7 @@ const SETTINGS = [
             updateHint = 'Checking…'; settingsUI.refresh();
             try {
               updateFound = await checkForUpdate({ force: true, ignoreDismissed: true });
-              updateHint = updateFound ? `BetterTab ${updateFound.version} is out` : `You have the latest version (${appVersion})`;
+              updateHint = updateFound ? `RafsanTab 3D ${updateFound.version} is out` : `You have the latest version (${appVersion})`;
               if (updateFound) showUpdate({ again: true });
             } catch { updateHint = 'Couldn’t reach GitHub. Try again later.'; }
             settingsUI.refresh();
@@ -1726,7 +1726,7 @@ const SETTINGS = [
       },
       {
         type: 'buttons', label: 'Install here', when: () => canUpdateInPlace(),
-        hint: () => (updateFolder ? `Updates install into your “${updateFolder}” folder. Update now installs the latest version from GitHub.` : 'Update now installs the latest version from GitHub. The first time, it asks for the folder BetterTab is installed in.'),
+        hint: () => (updateFolder ? `Updates install into your “${updateFolder}” folder. Update now installs the latest version from GitHub.` : 'Update now installs the latest version from GitHub. The first time, it asks for the folder RafsanTab 3D is installed in.'),
         buttons: [
           { label: 'Update now', kind: 'primary', onClick: async () => {
             try { updateFound = await checkForUpdate({ force: true, ignoreDismissed: true }); } catch { updateFound = null; }
@@ -1785,7 +1785,7 @@ async function exportBackup() {
 async function resetEverything() {
   if (!(await uiConfirm({
     title: 'Reset everything?',
-    message: 'BetterTab goes back to brand new. Apps, modes, widgets, notes, wallpapers and settings are removed. This can’t be undone.',
+    message: 'RafsanTab 3D goes back to brand new. Apps, modes, widgets, notes, wallpapers and settings are removed. This can’t be undone.',
     confirmLabel: 'Reset everything',
     danger: true,
   }))) return;
@@ -1935,7 +1935,7 @@ function renderModeList() {
 // cut to the mask's shape (white = in front of the clock).
 const BUILTINS = {
   japan_peach: { name: 'Kyoto Peach', bg: 'assets/wall-chill-peach.jpg', fg: 'assets/wall-chill-peach-fg.webp', thumb: 'assets/wall-chill-peach-thumb.jpg', clockTop: 34, clockFade: 14 },
-  america_coast: { name: 'Big Sur Coast', bg: 'assets/wall-work-coast.jpg', fg: 'assets/wall-work-coast-fg.webp', thumb: 'assets/wall-work-coast-thumb.jpg', clockTop: 16, clockFade: 12 },
+  america_coast: { name: 'Alpine Coast', bg: 'assets/wall-work-coast.jpg', fg: 'assets/wall-work-coast-fg.webp', thumb: 'assets/wall-work-coast-thumb.jpg', clockTop: 18, clockFade: 12 },
   builtin: { name: 'Mountains', bg: 'assets/wallpaper.jpg', fg: 'assets/wallpaper-fg.webp', thumb: 'assets/wallpaper-thumb.jpg' },
   dusk: { name: 'Dusk', bg: 'assets/wallpaper-dusk.jpg', fg: 'assets/wallpaper-dusk-fg.webp', thumb: 'assets/wallpaper-dusk-thumb.jpg', clockTop: 20, clockFade: 30 },
   glen: { name: 'Glen', bg: 'assets/wallpaper-glen.jpg', fg: 'assets/wallpaper-glen-fg.webp', thumb: 'assets/wallpaper-glen-thumb.jpg', clockTop: 13.5, clockFade: 20 },
@@ -2770,9 +2770,9 @@ function hideUpdate() {
 const X_ICON = '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>';
 const NOTE_SUB = (inPlace) => (inPlace
   ? 'Installs in a few seconds. Your settings, notes and wallpapers stay.'
-  : 'Download it, unzip it over your BetterTab folder, then press ↻ on the extensions page.');
+  : 'Download it, unzip it over your RafsanTab 3D folder, then press ↻ on the extensions page.');
 
-/** The update card: BetterTab's icon, the version change, a progress bar while it installs. */
+/** The update card: RafsanTab 3D's icon, the version change, a progress bar while it installs. */
 async function showUpdate({ again = false } = {}) {
   if (state.settings.updateCheck === false) return;
   const rel = again ? updateFound : await checkForUpdate().catch(() => null);
@@ -2793,7 +2793,7 @@ async function showUpdate({ again = false } = {}) {
     <p class="upd-sub"></p>
     <div class="upd-bar" hidden><span></span></div>
     <div class="upd-btns">${inPlace ? '<button type="button" class="upd-btn primary wide" data-k="go">Update now</button>' : ''}<a class="upd-btn" target="_blank" rel="noopener" data-k="notes">What’s new</a><a class="upd-btn${inPlace ? '' : ' primary'}" target="_blank" rel="noopener" data-k="dl">Download</a></div>`;
-  el.querySelector('.upd-title').textContent = `BetterTab ${rel.version}`;
+  el.querySelector('.upd-title').textContent = `RafsanTab 3D ${rel.version}`;
   el.querySelector('.upd-ver').textContent = appVersion ? `You have ${appVersion}` : '';
   el.querySelector('.upd-sub').textContent = NOTE_SUB(inPlace);
   el.querySelector('[data-k="notes"]').href = rel.notes;
@@ -2806,12 +2806,12 @@ async function showUpdate({ again = false } = {}) {
 
 // Before the folder picker opens (first time only): say exactly which folder to choose.
 const askForFolder = () => uiConfirm({
-  title: 'Choose your BetterTab folder',
-  message: 'Next, pick the folder BetterTab is installed in: the one you chose with “Load unpacked”, with manifest.json inside. Then allow BetterTab to edit it.\n\nNot sure where it is? Open chrome://extensions, click Details on BetterTab and look at “Loaded from”.',
+  title: 'Choose your RafsanTab 3D folder',
+  message: 'Next, pick the folder RafsanTab 3D is installed in: the one you chose with “Load unpacked”, with manifest.json inside. Then allow RafsanTab 3D to edit it.\n\nNot sure where it is? Open chrome://extensions, click Details on RafsanTab 3D and look at “Loaded from”.',
   confirmLabel: 'Choose folder',
 });
 
-// "Update now" (js/updater.js): writes the new release into the BetterTab folder, then reloads.
+// "Update now" (js/updater.js): writes the new release into the RafsanTab 3D folder, then reloads.
 async function runUpdate(rel, note, btn) {
   const sub = note?.querySelector('.upd-sub'), bar = note?.querySelector('.upd-bar');
   const say = (t, bad = false) => { if (sub) { sub.textContent = t; sub.classList.toggle('upd-err', bad); } else if (bad) uiAlert({ title: 'Couldn’t update', message: t }); };
@@ -2843,7 +2843,7 @@ async function sayUpdated() {
   el.className = 'upd-note upd-done';
   el.setAttribute('role', 'status');
   el.innerHTML = `<div class="upd-top"><img class="upd-logo" src="assets/icon48.png" alt=""><div class="upd-titles"><span class="upd-kicker upd-ok">Updated</span><b class="upd-title"></b><span class="upd-ver">Your settings, notes and wallpapers are all here.</span></div></div>`;
-  el.querySelector('.upd-title').textContent = `BetterTab ${v}`;
+  el.querySelector('.upd-title').textContent = `RafsanTab 3D ${v}`;
   document.body.append(el);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
   setTimeout(() => { el.classList.remove('in'); setTimeout(() => el.remove(), 400); }, 5000);
@@ -2917,16 +2917,16 @@ async function boot() {
     loadIcons(state.profiles.flatMap((p) => p.apps)); // folders in other spots catch up too
   });
 }
-// If BetterTab can't start (saved data damaged in some unexpected way), show a way out instead of
+// If RafsanTab 3D can't start (saved data damaged in some unexpected way), show a way out instead of
 // a blank new tab: save a copy of what's there, or start fresh. Notes and wallpapers are kept.
 function showRecovery(err) {
-  note('BetterTab could not start', err);
+  note('RafsanTab 3D could not start', err);
   if (document.getElementById('btRecover')) return;
   const box = document.createElement('div');
   box.id = 'btRecover';
   box.className = 'bt-recover';
   box.innerHTML = `<div class="bt-recover-card" role="alertdialog" aria-labelledby="btRecoverTitle">
-      <h2 id="btRecoverTitle">BetterTab couldn’t start</h2>
+      <h2 id="btRecoverTitle">RafsanTab 3D couldn’t start</h2>
       <p>Your saved setup looks damaged. You can keep a copy of it, then start fresh. Your notes and wallpapers stay.</p>
       <div class="bt-recover-btns"><button type="button" data-k="save">Save a copy</button><button type="button" class="primary" data-k="fresh">Start fresh</button></div>
     </div>`;

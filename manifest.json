@@ -1,8 +1,18 @@
 {
   "manifest_version": 3,
-  "name": "RafsanTab — 3D Capsule New Tab",
-  "version": "2.0.0",
-  "description": "3D depth-effect Chrome New Tab with Watch24BD capsule UI, Montserrat typography, Japanese Peach Chill & US Coast Work modes, swaying sakura petals, AI chat launcher, and ambient YouTube sound.",
+  "name": "RafsanTab 3D",
+  "version": "2.1.0",
+  "description": "3D spatial depth Chrome New Tab with clock-behind-landscape cutouts, dynamic recent apps bar, Japanese Chill & Alpine Coast Work modes, AI chat launcher, ambient sound, and 1-click ON/OFF toggle.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "RafsanTab 3D — ON/OFF & Mode",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "32": "assets/icon32.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
   "background": {
     "service_worker": "js/background.js"
   },
@@ -55,6 +65,7 @@
   "permissions": [
     "storage",
     "unlimitedStorage",
+    "topSites",
     "favicon",
     "geolocation",
     "identity",
