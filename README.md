@@ -1,18 +1,16 @@
 # RafsanTab 3D — Spatial Capsule New Tab Extension
 
 [![Add to Chrome — Direct Download](https://img.shields.io/badge/Add_to_Chrome-Direct_Download_v2.2.0-111318?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/001rafsan/rafsan-tab/raw/main/releases/RafsanTab-3D.zip)
-[![Manifest V3](https://img.shields.io/badge/Chrome-Manifest_V3-10B981?style=for-the-badge&logo=googlechrome&logoColor=white)](#setup--how-to-install-30-seconds)
+[![Manifest V3](https://img.shields.io/badge/Chrome-Manifest_V3-10B981?style=for-the-badge&logo=googlechrome&logoColor=white)](#setup--how-to-install-in-chrome)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2563EB?style=for-the-badge)](./LICENSE)
 
----
+## Setup — How to Install in Chrome
 
-## Setup — How to Install (30 Seconds)
-
-1. Click **[Add to Chrome — Direct Download v2.2.0](https://github.com/001rafsan/rafsan-tab/raw/main/releases/RafsanTab-3D.zip)** above to download `RafsanTab-3D.zip` and **extract (unzip)** the folder.
-2. Open Chrome and go to `chrome://extensions`.
-3. Turn **Developer mode** **ON** (top-right toggle).
-4. Click **Load unpacked** (top-left) and select/upload the extracted **`rafsan-tab`** folder — **Done!**
-5. Click the **RafsanTab 3D** icon in Chrome's Extensions toolbar anytime to toggle it **ON / OFF** or switch modes.
+1. **Download:** Click **[Add to Chrome — Direct Download v2.2.0](https://github.com/001rafsan/rafsan-tab/raw/main/releases/RafsanTab-3D.zip)** above to download `RafsanTab-3D.zip`, then **extract (unzip)** it to a permanent folder on your PC.
+2. **Open Chrome Extensions:** Open a new tab and go to `chrome://extensions`.
+3. **Turn ON Developer Mode:** Switch the **Developer mode** toggle **ON** in the top-right corner.
+4. **Load Unpacked:** Click **Load unpacked** (top-left) and select the extracted **`rafsan-tab`** folder — RafsanTab 3D will activate immediately!
+5. **1-Click ON / OFF:** Pin **RafsanTab 3D** from Chrome's Extensions icon (`🧩`) to toggle it **ON** or **OFF** anytime.
 
 ---
 
@@ -28,13 +26,13 @@
 
 ## Key Features
 
-- **1-Click Extension ON / OFF Toggle** — Click the **RafsanTab 3D** toolbar icon to toggle it **ON** or **OFF** anytime (falls back cleanly to Chrome's native New Tab Page when OFF).
-- **Right-Side Vertical Dock with Hover Focus** — Hover any app on the right dock to pop it upward in 3D while smoothly dimming/overshadowing the background for distraction-free focus.
+- **Right-Side Spotlight Dock** — Vertical floating app dock on the right edge; hovering any app pops it smoothly upward while gently overshadowing the background for instant focus.
+- **Transparent Top-Left Workspace Stack** — Clean frosted-glass stacked status showing your active space, date, scenic theme, and live sync status.
+- **True Depth-Effect Luxury Clock** — Refined `Montserrat` geometric typography tucked cleanly behind custom RGBA mountain & sakura foreground cutouts in both **Work (Alpine Coast)** and **Chill (Kyoto Peach)** modes.
 - **Dynamic Recent-Used Apps Bar** — Automatically surfaces your most recently used and top-visited sites as clickable floating pills above the search bar.
-- **True Depth-Effect Clock** — Sleek geometric `Montserrat` clock tucked behind custom RGBA mountain & sakura foreground cutouts in both **Work (Alpine Coast)** and **Chill (Kyoto Peach)** modes.
-- **Transparent Frosted Header & Borderless Capsules** — Stacked transparent glass status header, borderless floating capsules with subtle inner dividers, and smooth 3D parallax + click ripple transitions.
-- **Boosted Japanese Ambient Sound** — Rich built-in Web Audio Hirajoshi wind chimes + gentle breeze loop right in the bottom-left capsule.
-- **Quick 3D AI Chat Drawer** — Instant prompt launcher for **ChatGPT**, **Claude**, **Gemini**, and **Perplexity**.
+- **Boosted Ambient Chimes & Breeze** — Rich, warm Japanese Hirajoshi pentatonic wind chimes paired with gentle breeze audio right inside the compact bottom-left sound capsule.
+- **Zero-Lag GPU Transitions & 3D Parallax** — On-demand 3D mouse parallax that sleeps when idle, pure GPU-composited hover/click transitions, and expanding ripple feedback.
+- **Quick AI Chat Drawer & 1-Click ON/OFF Popup** — Instant prompt launcher for **ChatGPT**, **Claude**, **Gemini**, and **Perplexity**, plus a sleek toolbar popup to toggle RafsanTab 3D ON or OFF anytime.
 
 ---
 

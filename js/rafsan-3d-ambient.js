@@ -1,7 +1,6 @@
-// RafsanTab 3D — Multi-Layer 3D Parallax, Dynamic Recent Apps Bar, Tactile Click & Transition
-// Animations, Swaying Sakura Petals, Quick AI Chat & Ambient Sound Engine (MV3 CSP safe).
+// RafsanTab 3D — Zero-Lag 3D Parallax, Right-Side Dock Hover Spotlight, Dynamic Recent Apps Bar,
+// Tactile Click & Smooth Transitions, Swaying Sakura Petals, Quick AI Chat & Boosted Ambient Audio.
 
-const YT_KEY = 'rafsantab:ytUrl';
 const RECENT_KEY = 'rafsantab:recentSites:v1';
 const AI_URLS = {
   chatgpt: (q) => q ? `https://chatgpt.com/?q=${encodeURIComponent(q)}` : 'https://chatgpt.com/',
@@ -33,10 +32,6 @@ function updateModeCopy(mode) {
       weekday: 'long', month: 'long', day: 'numeric',
     });
   }
-  // Smooth mode crossfade transition
-  document.body.classList.add('rt-mode-transition');
-  clearTimeout(window.__rtModeT);
-  window.__rtModeT = setTimeout(() => document.body.classList.remove('rt-mode-transition'), 520);
 }
 
 /* ---- 1. Swaying Japanese Sakura Petals & Maple Leaves ---- */
@@ -47,87 +42,94 @@ function initLeaves() {
   const mapleSvg = (fill) => `<svg viewBox="0 0 24 24" fill="${fill}"><path d="M12 2L14 8L20 6L16 11L21 15L14 15L13 22H11L10 15L3 15L8 11L4 6L10 8Z"/></svg>`;
   const colors = ['#ffd9cc', '#ffc9b5', '#ffb89f', '#ffe1d6', '#ffcfbc'];
 
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 12; i++) {
     const el = document.createElement('div');
     const isMaple = i % 5 === 0;
     const isSoft = i % 3 === 0;
     el.className = 'rt-petal' + (isSoft ? ' soft' : '');
     const size = isMaple ? 18 + (i % 3) * 4 : 16 + (i % 4) * 5;
     el.style.width = `${size}px`;
-    el.style.left = `${8 + (i * 7.1) % 86}%`;
-    el.style.setProperty('--dur', `${14 + (i % 6) * 3.2}s`);
-    el.style.setProperty('--del', `-${(i * 2.3).toFixed(1)}s`);
-    el.style.setProperty('--sway', `${3.5 + (i % 4) * 1.1}s`);
-    el.style.setProperty('--drift', `${-90 - (i % 5) * 40}px`);
+    el.style.left = `${8 + (i * 7.8) % 82}%`;
+    el.style.setProperty('--dur', `${15 + (i % 6) * 3.2}s`);
+    el.style.setProperty('--del', `-${(i * 2.5).toFixed(1)}s`);
+    el.style.setProperty('--sway', `${3.8 + (i % 4) * 1.1}s`);
+    el.style.setProperty('--drift', `${-85 - (i % 5) * 35}px`);
     el.innerHTML = isMaple ? mapleSvg('#d97558') : petalSvg(colors[i % colors.length]);
     layer.appendChild(el);
   }
 }
 
-/* ---- 2. 3D Multi-Layer Mouse Parallax & Capsule Tilt ---- */
+/* ---- 2. On-Demand Zero-Lag 3D Parallax (Sleeps when pointer settles) ---- */
 function init3DParallax() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   let tx = 0, ty = 0, cx = 0, cy = 0;
+  let rafId = null;
   const root = document.documentElement.style;
+
+  const tick = () => {
+    cx += (tx - cx) * 0.085;
+    cy += (ty - cy) * 0.085;
+    root.setProperty('--rt-bg-x', `${(-cx * 9).toFixed(2)}px`);
+    root.setProperty('--rt-bg-y', `${(-cy * 6).toFixed(2)}px`);
+    root.setProperty('--rt-clk-x', `${(cx * 7).toFixed(2)}px`);
+    root.setProperty('--rt-clk-y', `${(cy * 4.5).toFixed(2)}px`);
+    root.setProperty('--rt-fg-x', `${(cx * 15).toFixed(2)}px`);
+    root.setProperty('--rt-fg-y', `${(cy * 9.5).toFixed(2)}px`);
+
+    if (Math.abs(tx - cx) > 0.0015 || Math.abs(ty - cy) > 0.0015) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  };
 
   window.addEventListener('pointermove', (e) => {
     tx = (e.clientX / window.innerWidth - 0.5) * 2;
     ty = (e.clientY / window.innerHeight - 0.5) * 2;
+    if (!rafId) rafId = requestAnimationFrame(tick);
   }, { passive: true });
-
-  const tick = () => {
-    cx += (tx - cx) * 0.06;
-    cy += (ty - cy) * 0.06;
-    root.setProperty('--rt-bg-x', `${(-cx * 10).toFixed(2)}px`);
-    root.setProperty('--rt-bg-y', `${(-cy * 7).toFixed(2)}px`);
-    root.setProperty('--rt-clk-x', `${(cx * 8).toFixed(2)}px`);
-    root.setProperty('--rt-clk-y', `${(cy * 5).toFixed(2)}px`);
-    root.setProperty('--rt-fg-x', `${(cx * 18).toFixed(2)}px`);
-    root.setProperty('--rt-fg-y', `${(cy * 11).toFixed(2)}px`);
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-
-  const bindTilt = (sel) => {
-    document.querySelectorAll(sel).forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transform = `perspective(700px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 5).toFixed(2)}deg) translateY(-1px)`;
-      });
-      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-    });
-  };
-  bindTilt('.rt-top-status, .rt-sound-pill');
 }
 
-/* ---- 3. Juicy Tactile Click Ripple & Spring Pop Animation ---- */
+/* ---- 3. Right-Side Dock Hover Spotlight & Background Overshadow ---- */
+function initDockSpotlight() {
+  const dock = document.getElementById('dock');
+  if (!dock) return;
+
+  dock.addEventListener('pointerover', (e) => {
+    const tile = e.target.closest('.tile');
+    if (tile) document.body.classList.add('rt-dock-hover');
+  });
+
+  dock.addEventListener('pointerout', (e) => {
+    const next = e.relatedTarget;
+    if (!next || !dock.contains(next) || !next.closest?.('.tile')) {
+      document.body.classList.remove('rt-dock-hover');
+    }
+  });
+
+  dock.addEventListener('pointerleave', () => {
+    document.body.classList.remove('rt-dock-hover');
+  });
+}
+
+/* ---- 4. Smooth Tactile Click Ripple ---- */
 function initClickRipple() {
   document.addEventListener('pointerdown', (e) => {
     const target = e.target.closest('button, a, .tile, .rt-recent-pill, .rt-ai-btn, .sr-bar');
     if (!target) return;
-
-    // Expanding luminous ripple
     const wave = document.createElement('span');
     wave.className = 'rt-ripple';
-    const size = Math.max(54, Math.min(130, Math.max(target.offsetWidth, target.offsetHeight) * 1.15));
+    const size = Math.max(52, Math.min(120, Math.max(target.offsetWidth, target.offsetHeight) * 1.1));
     wave.style.width = `${size}px`;
     wave.style.height = `${size}px`;
     wave.style.left = `${e.clientX}px`;
     wave.style.top = `${e.clientY}px`;
     document.body.appendChild(wave);
     wave.addEventListener('animationend', () => wave.remove());
-
-    // Tactile spring pop class
-    target.classList.remove('rt-click-pop');
-    void target.offsetWidth;
-    target.classList.add('rt-click-pop');
-    setTimeout(() => target.classList.remove('rt-click-pop'), 380);
   }, { passive: true });
 }
 
-/* ---- 4. Quick AI Chat Capsule Drawer ---- */
+/* ---- 5. Quick AI Chat Capsule Drawer ---- */
 function initAiDrawer() {
   const btn = document.getElementById('rtAiBtn');
   const drawer = document.getElementById('rtAiDrawer');
@@ -148,7 +150,7 @@ function initAiDrawer() {
   const toggle = (open) => {
     drawer.hidden = !open;
     btn.setAttribute('aria-expanded', String(open));
-    if (open) setTimeout(() => input.focus(), 60);
+    if (open) setTimeout(() => input.focus(), 50);
   };
   btn.addEventListener('click', () => toggle(drawer.hidden));
   closeBtn?.addEventListener('click', () => toggle(false));
@@ -163,7 +165,7 @@ function initAiDrawer() {
   });
 }
 
-/* ---- 5. Ambient Sound Capsule (Boosted Sweet Japanese Web Audio Breeze & Chimes) ---- */
+/* ---- 6. Boosted Ambient Sound Engine (Warm Japanese Chimes + Gentle Breeze) ---- */
 function initAmbientSound() {
   const dock = document.getElementById('rtSoundDock');
   const playBtn = document.getElementById('rtPlayBtn');
@@ -175,7 +177,6 @@ function initAmbientSound() {
   let audioCtx = null;
   let noiseNode = null;
   let chimeTimer = null;
-  let masterGain = null;
 
   const setPlayUi = (on) => {
     playing = on;
@@ -199,18 +200,18 @@ function initAmbientSound() {
     if (!Ctx) return;
     audioCtx = new Ctx();
 
-    // Soft dynamics compressor so boosted volume stays lush and distortion-free
+    // Dynamics compressor keeps boosted volume rich, clear, and clipping-free
     const comp = audioCtx.createDynamicsCompressor();
     comp.threshold.value = -14;
     comp.knee.value = 18;
     comp.ratio.value = 4;
     comp.connect(audioCtx.destination);
 
-    masterGain = audioCtx.createGain();
-    masterGain.gain.value = 0.64;
+    const masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.65;
     masterGain.connect(comp);
 
-    // Richer warm breeze noise
+    // Lush filtered breeze noise
     const bufSize = audioCtx.sampleRate * 2;
     const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
     const data = buf.getChannelData(0);
@@ -219,7 +220,7 @@ function initAmbientSound() {
       const white = Math.random() * 2 - 1;
       data[i] = (last + 0.02 * white) / 1.02;
       last = data[i];
-      data[i] *= 2.2;
+      data[i] *= 2.1;
     }
     noiseNode = audioCtx.createBufferSource();
     noiseNode.buffer = buf;
@@ -234,43 +235,42 @@ function initAmbientSound() {
     bgGain.connect(masterGain);
     noiseNode.start();
 
-    // Boosted sweet Japanese Hirajoshi pentatonic chimes with soft harmonic shimmer
+    // Sweet Japanese Hirajoshi pentatonic wind chimes with soft harmonic shimmer
     const freqs = [293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
     const chime = () => {
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
       const f = freqs[Math.floor(Math.random() * freqs.length)];
-
       const osc = audioCtx.createOscillator();
-      const harm = audioCtx.createOscillator();
+      const overtone = audioCtx.createOscillator();
       const g = audioCtx.createGain();
-      const hg = audioCtx.createGain();
+      const g2 = audioCtx.createGain();
 
       osc.type = 'sine';
       osc.frequency.value = f;
-      harm.type = 'triangle';
-      harm.frequency.value = f * 2;
+      overtone.type = 'triangle';
+      overtone.frequency.value = f * 2;
 
       g.gain.setValueAtTime(0.0001, now);
-      g.gain.exponentialRampToValueAtTime(0.30, now + 0.07);
+      g.gain.exponentialRampToValueAtTime(0.28, now + 0.07);
       g.gain.exponentialRampToValueAtTime(0.0001, now + 3.8);
 
-      hg.gain.setValueAtTime(0.0001, now);
-      hg.gain.exponentialRampToValueAtTime(0.06, now + 0.05);
-      hg.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+      g2.gain.setValueAtTime(0.0001, now);
+      g2.gain.exponentialRampToValueAtTime(0.06, now + 0.05);
+      g2.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
 
       osc.connect(g);
-      harm.connect(hg);
+      overtone.connect(g2);
       g.connect(masterGain);
-      hg.connect(masterGain);
+      g2.connect(masterGain);
 
       osc.start(now);
-      harm.start(now);
+      overtone.start(now);
       osc.stop(now + 3.9);
-      harm.stop(now + 2.3);
+      overtone.stop(now + 1.9);
     };
     chime();
-    chimeTimer = setInterval(chime, 2600);
+    chimeTimer = setInterval(chime, 2700);
     if (trackSub) trackSub.textContent = 'Playing Sweet Breeze & Chimes';
     setPlayUi(true);
   };
@@ -285,23 +285,7 @@ function initAmbientSound() {
   });
 }
 
-/* ---- 5b. Right-Dock Hover Focus (Overshadow Background on App Hover) ---- */
-function initDockHoverDim() {
-  const dock = document.getElementById('dock');
-  if (!dock) return;
-  const setDim = (on) => document.body.classList.toggle('rt-dock-hover', on);
-  dock.addEventListener('pointerover', (e) => {
-    if (e.target.closest('.tile')) setDim(true);
-  });
-  dock.addEventListener('pointerout', (e) => {
-    if (!dock.contains(e.relatedTarget) || !e.relatedTarget?.closest('.tile')) {
-      setDim(false);
-    }
-  });
-  dock.addEventListener('pointerleave', () => setDim(false));
-}
-
-/* ---- 6. Dynamic Recent Used Sites Capsule Strip ---- */
+/* ---- 7. Dynamic Recent Used Sites Capsule Strip ---- */
 function cleanHostLabel(url, fallbackTitle) {
   try {
     const u = new URL(url);
@@ -406,7 +390,6 @@ function initDynamicRecents() {
     return out;
   };
 
-  // Track clicks on any dock app tile so recent apps update dynamically!
   document.addEventListener('click', (e) => {
     const tile = e.target.closest('#track a.tile');
     if (!tile || !tile.href) return;
@@ -429,10 +412,10 @@ function init() {
   updateModeCopy(initialMode);
   initLeaves();
   init3DParallax();
+  initDockSpotlight();
   initClickRipple();
   initAiDrawer();
   initAmbientSound();
-  initDockHoverDim();
   initDynamicRecents();
 
   window.addEventListener('rafsantab:mode', (e) => updateModeCopy(e.detail));
