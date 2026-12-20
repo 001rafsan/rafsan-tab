@@ -28,6 +28,7 @@
 
   <img class="wall wall-fg" id="wallFg" alt="" draggable="false">
   <div class="rt-leaves" id="rtLeaves" aria-hidden="true"></div>
+  <div class="rt-hover-dim" id="rtHoverDim" aria-hidden="true"></div>
   <div class="night-shade"></div>
 
   <!-- Floating widgets (above the wallpaper, below the bar and settings) -->
@@ -79,12 +80,8 @@
     </form>
   </section>
 
-  <!-- Bottom-Left Ambient Sound & YouTube Link Capsule -->
+  <!-- Bottom-Left Ambient Sound Capsule -->
   <aside class="rt-sound-dock" id="rtSoundDock" aria-label="Ambient sound player">
-    <form class="rt-capsule rt-yt-bar" id="rtYtBar" hidden autocomplete="off">
-      <input type="text" id="rtYtInput" placeholder="Paste YouTube ambient sound link..." aria-label="YouTube URL" />
-      <button type="submit" class="rt-yt-save">Save</button>
-    </form>
     <div class="rt-capsule rt-sound-pill">
       <button type="button" class="rt-play-btn" id="rtPlayBtn" aria-label="Play or pause ambient sound">
         <svg id="rtPlayIcon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
@@ -99,12 +96,7 @@
           <span id="rtTrackSub">Soft Chimes + Breeze · Click Play</span>
         </div>
       </div>
-      <button type="button" class="rt-yt-btn" id="rtYtToggle" title="Set custom YouTube ambient link">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
-        <span>YouTube</span>
-      </button>
     </div>
-    <div id="rtYtMount" class="rt-yt-mount" aria-hidden="true"></div>
   </aside>
 
   <!-- Bottom-Right Dynamic Recent Used Capsule Strip -->

@@ -100,8 +100,9 @@ body.mode-chill .sky-shade {
 .time .date { display: none !important; }
 .clock {
   font-family: var(--rt-font) !important;
-  font-weight: var(--clock-weight, 800) !important;
-  letter-spacing: -0.045em !important;
+  font-weight: var(--clock-weight, 500) !important;
+  font-variant-numeric: lining-nums tabular-nums !important;
+  letter-spacing: 0.015em !important;
   font-size: calc(max(160px, var(--wall-h, 100vh) * 0.34) * var(--clock-scale, 1)) !important;
   background: var(--rt-clock-grad) !important;
   -webkit-background-clip: text !important;
@@ -109,6 +110,20 @@ body.mode-chill .sky-shade {
   color: transparent !important;
   filter: var(--rt-clock-shadow) !important;
 }
+
+/* ---- Background Overshadow Dim on Dock App Hover ---- */
+.rt-hover-dim {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  background: rgba(4, 8, 16, 0.44);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--rt-ease);
+}
+body.rt-dock-hover .rt-hover-dim { opacity: 1; }
 
 /* ---- Swaying Japanese Petals & Maple Leaves (Chill Mode only) ---- */
 .rt-leaves {
@@ -163,73 +178,106 @@ body.mode-chill .rt-leaves { opacity: 1; }
   transition: transform 0.28s var(--rt-spring), box-shadow 0.28s var(--rt-ease), background 0.3s ease;
 }
 
-/* ---- Top Bar ---- */
+/* ---- Top Bar (Transparent Stacked Left · Mode Switch & AI Chat Right) ---- */
 .topbar {
-  padding: 24px 34px 24px 116px !important;
+  padding: 24px 34px !important;
   justify-content: space-between !important;
+  align-items: flex-start !important;
   gap: 14px !important;
   z-index: 20 !important;
 }
-.rt-top-left, .rt-top-right {
+.rt-top-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.rt-top-right {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 .rt-top-status {
-  height: 44px;
-  padding: 5px 12px 5px 7px;
+  height: 40px;
+  padding: 4px 14px 4px 8px;
   gap: 11px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(14px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%) !important;
+}
+body.mode-chill .rt-top-status {
+  background: rgba(255, 245, 238, 0.26) !important;
+  color: #2a1714 !important;
 }
 .rt-micro-tag {
-  padding: 5px 11px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: var(--rt-micro-bg);
+  background: rgba(255, 255, 255, 0.22);
   border: 0;
-  color: var(--rt-micro-fg);
+  color: inherit;
   font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.11em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+body.mode-chill .rt-micro-tag {
+  background: rgba(42, 23, 20, 0.10);
+  color: #2a1714;
+}
 .rt-status-date {
-  color: var(--rt-text);
+  color: inherit;
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 .rt-v-sep {
   width: 1px;
-  height: 18px;
-  background: var(--rt-divider);
+  height: 16px;
+  background: rgba(255, 255, 255, 0.34);
 }
+body.mode-chill .rt-v-sep { background: rgba(42, 23, 20, 0.20); }
 .rt-city-pill {
-  padding: 5px 11px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: var(--rt-accent-bg);
+  background: rgba(255, 255, 255, 0.20);
   border: 0;
-  color: var(--rt-accent-fg);
+  color: inherit;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
+  letter-spacing: 0.025em;
   white-space: nowrap;
+}
+body.mode-chill .rt-city-pill {
+  background: rgba(184, 74, 43, 0.14);
+  color: #7c2d12;
 }
 .rt-live-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 42px;
-  padding: 0 15px;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
   border-radius: 999px;
-  background: var(--rt-live-bg);
+  background: rgba(255, 255, 255, 0.16);
   border: 0;
-  color: var(--rt-live-fg);
+  color: #ffffff;
   font-size: 12px;
-  font-weight: 700;
-  box-shadow: 0 10px 24px rgba(0, 12, 18, 0.14);
-  backdrop-filter: blur(18px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
   white-space: nowrap;
+}
+body.mode-chill .rt-live-pill {
+  background: rgba(255, 245, 238, 0.26);
+  color: #2a1714;
 }
 .rt-live-dot {
   width: 7px;
@@ -384,24 +432,26 @@ body.mode-chill .rt-leaves { opacity: 1; }
 }
 .rt-ai-send:active { transform: scale(0.92); }
 
-/* ---- Left Vertical Capsule Dock (Borderless Outer, Inner Top Divider above utils) ---- */
+/* ---- Right Vertical Capsule Dock (Hover Pop-Up + Background Overshadow) ---- */
 .dock-wrap { position: static !important; pointer-events: none !important; }
 .dock-stack { display: contents !important; }
 .dock {
   position: fixed !important;
-  left: 26px !important;
-  top: 50% !important;
+  left: auto !important;
+  right: 26px !important;
+  top: 48% !important;
   transform: translateY(-50%) !important;
   width: auto !important;
-  max-height: 82vh !important;
+  max-height: 74vh !important;
   padding: 13px 10px !important;
   border-radius: 999px !important;
   background: var(--rt-cap-bg) !important;
   border: 0 !important;
   box-shadow: var(--rt-cap-shadow) !important;
   backdrop-filter: blur(26px) saturate(155%) !important;
-  z-index: 25 !important;
+  z-index: 26 !important;
   pointer-events: auto !important;
+  overflow: visible !important;
 }
 .bar-row { flex-direction: column !important; align-items: center !important; gap: 8px !important; }
 .dock-arrow { display: none !important; }
@@ -409,11 +459,11 @@ body.mode-chill .rt-leaves { opacity: 1; }
   flex-direction: column !important;
   align-items: center !important;
   gap: 10px !important;
-  max-height: 60vh !important;
+  max-height: 54vh !important;
   overflow-y: auto !important;
   overflow-x: visible !important;
   scrollbar-width: none !important;
-  padding: 4px 2px !important;
+  padding: 6px 4px !important;
 }
 .track::-webkit-scrollbar { display: none; }
 .dock-fixed {
@@ -432,13 +482,21 @@ body.mode-chill .rt-leaves { opacity: 1; }
   background: #ffffff !important;
   border: 0 !important;
   box-shadow: 0 5px 14px rgba(15, 23, 42, 0.10) !important;
-  transition: transform 0.28s var(--rt-spring), box-shadow 0.28s var(--rt-ease) !important;
+  position: relative !important;
+  z-index: 1 !important;
+  transition: transform 0.28s var(--rt-spring), box-shadow 0.28s var(--rt-ease), opacity 0.24s ease, filter 0.24s ease !important;
+}
+.dock:has(.tile:hover) .tile:not(:hover) {
+  opacity: 0.48 !important;
+  filter: brightness(0.72) !important;
+  transform: scale(0.93) !important;
 }
 .dock .tile:hover {
-  transform: translateX(6px) scale(1.13) rotateY(10deg) !important;
-  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.22) !important;
+  transform: translateY(-7px) translateX(-5px) scale(1.24) !important;
+  z-index: 8 !important;
+  box-shadow: 0 20px 36px rgba(0, 0, 0, 0.44) !important;
 }
-.dock .tile:active { transform: translateX(2px) scale(0.90) !important; }
+.dock .tile:active { transform: translateY(-2px) scale(0.92) !important; }
 .dock .tile.util {
   width: 42px !important;
   height: 42px !important;
@@ -463,7 +521,7 @@ body.mode-chill .rt-leaves { opacity: 1; }
 /* ---- Bottom-Right: Dynamic Recent Used Capsule Strip (Borderless Outer + Inner Divider) ---- */
 .rt-recent-strip {
   position: fixed;
-  right: 34px;
+  right: 108px;
   bottom: 108px;
   z-index: 22;
   display: inline-flex;
@@ -561,7 +619,7 @@ body.mode-chill .rt-leaves { opacity: 1; }
 /* ---- Bottom-Right Animated Search Capsule (Borderless Outer + Inner Divider) ---- */
 #search.search {
   position: fixed !important;
-  right: 34px !important;
+  right: 108px !important;
   bottom: 34px !important;
   width: auto !important;
   align-items: flex-end !important;
@@ -623,10 +681,10 @@ body.mode-chill .rt-leaves { opacity: 1; }
   box-shadow: var(--rt-cap-shadow) !important;
 }
 
-/* ---- Bottom-Left: Ambient Sound & YouTube Link Capsule ---- */
+/* ---- Bottom-Left: Ambient Sound Capsule (Compact, No YouTube Button) ---- */
 .rt-sound-dock {
   position: fixed;
-  left: 116px;
+  left: 34px;
   bottom: 34px;
   z-index: 22;
   display: flex;
@@ -634,10 +692,10 @@ body.mode-chill .rt-leaves { opacity: 1; }
   gap: 10px;
 }
 .rt-sound-pill {
-  height: 64px;
-  padding: 8px 11px 8px 9px;
+  height: 62px;
+  padding: 8px 22px 8px 9px;
   gap: 13px;
-  min-width: 470px;
+  min-width: 318px;
 }
 .rt-play-btn {
   width: 46px;

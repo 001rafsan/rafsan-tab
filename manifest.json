@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "RafsanTab 3D",
-  "version": "2.1.0",
-  "description": "3D spatial depth Chrome New Tab with clock-behind-landscape cutouts, dynamic recent apps bar, Japanese Chill & Alpine Coast Work modes, AI chat launcher, ambient sound, and 1-click ON/OFF toggle.",
+  "version": "2.2.0",
+  "description": "3D spatial depth Chrome New Tab with clock-behind-landscape cutouts, right-side hover-focus dock, dynamic recent apps bar, Japanese Chill & Alpine Coast Work modes, AI chat launcher, ambient sound, and 1-click ON/OFF toggle.",
   "action": {
     "default_popup": "popup.html",
     "default_title": "RafsanTab 3D — ON/OFF & Mode",

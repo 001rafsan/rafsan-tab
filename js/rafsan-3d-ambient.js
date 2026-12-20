@@ -163,20 +163,11 @@ function initAiDrawer() {
   });
 }
 
-/* ---- 5. Ambient Sound Capsule (YouTube Link + Sweet Japanese Web Audio Fallback) ---- */
-function parseYtId(url) {
-  const m = String(url || '').match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/);
-  return m ? m[1] : null;
-}
-
+/* ---- 5. Ambient Sound Capsule (Boosted Sweet Japanese Web Audio Breeze & Chimes) ---- */
 function initAmbientSound() {
   const dock = document.getElementById('rtSoundDock');
   const playBtn = document.getElementById('rtPlayBtn');
   const playIcon = document.getElementById('rtPlayIcon');
-  const ytToggle = document.getElementById('rtYtToggle');
-  const ytBar = document.getElementById('rtYtBar');
-  const ytInput = document.getElementById('rtYtInput');
-  const ytMount = document.getElementById('rtYtMount');
   const trackSub = document.getElementById('rtTrackSub');
   if (!dock || !playBtn) return;
 
@@ -200,7 +191,6 @@ function initAmbientSound() {
     if (chimeTimer) { clearInterval(chimeTimer); chimeTimer = null; }
     if (noiseNode) { try { noiseNode.stop(); } catch {} noiseNode = null; }
     if (audioCtx) { try { audioCtx.close(); } catch {} audioCtx = null; }
-    if (ytMount) ytMount.innerHTML = '';
     setPlayUi(false);
   };
 
@@ -208,10 +198,19 @@ function initAmbientSound() {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
     audioCtx = new Ctx();
-    masterGain = audioCtx.createGain();
-    masterGain.gain.value = 0.22;
-    masterGain.connect(audioCtx.destination);
 
+    // Soft dynamics compressor so boosted volume stays lush and distortion-free
+    const comp = audioCtx.createDynamicsCompressor();
+    comp.threshold.value = -14;
+    comp.knee.value = 18;
+    comp.ratio.value = 4;
+    comp.connect(audioCtx.destination);
+
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.64;
+    masterGain.connect(comp);
+
+    // Richer warm breeze noise
     const bufSize = audioCtx.sampleRate * 2;
     const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
     const data = buf.getChannelData(0);
@@ -220,86 +219,86 @@ function initAmbientSound() {
       const white = Math.random() * 2 - 1;
       data[i] = (last + 0.02 * white) / 1.02;
       last = data[i];
-      data[i] *= 1.8;
+      data[i] *= 2.2;
     }
     noiseNode = audioCtx.createBufferSource();
     noiseNode.buffer = buf;
     noiseNode.loop = true;
     const lp = audioCtx.createBiquadFilter();
     lp.type = 'lowpass';
-    lp.frequency.value = 340;
+    lp.frequency.value = 380;
     const bgGain = audioCtx.createGain();
-    bgGain.gain.value = 0.26;
+    bgGain.gain.value = 0.42;
     noiseNode.connect(lp);
     lp.connect(bgGain);
     bgGain.connect(masterGain);
     noiseNode.start();
 
+    // Boosted sweet Japanese Hirajoshi pentatonic chimes with soft harmonic shimmer
     const freqs = [293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
     const chime = () => {
       if (!audioCtx) return;
       const now = audioCtx.currentTime;
+      const f = freqs[Math.floor(Math.random() * freqs.length)];
+
       const osc = audioCtx.createOscillator();
+      const harm = audioCtx.createOscillator();
       const g = audioCtx.createGain();
+      const hg = audioCtx.createGain();
+
       osc.type = 'sine';
-      osc.frequency.value = freqs[Math.floor(Math.random() * freqs.length)];
+      osc.frequency.value = f;
+      harm.type = 'triangle';
+      harm.frequency.value = f * 2;
+
       g.gain.setValueAtTime(0.0001, now);
-      g.gain.exponentialRampToValueAtTime(0.11, now + 0.08);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + 3.6);
+      g.gain.exponentialRampToValueAtTime(0.30, now + 0.07);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 3.8);
+
+      hg.gain.setValueAtTime(0.0001, now);
+      hg.gain.exponentialRampToValueAtTime(0.06, now + 0.05);
+      hg.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
       osc.connect(g);
+      harm.connect(hg);
       g.connect(masterGain);
+      hg.connect(masterGain);
+
       osc.start(now);
-      osc.stop(now + 3.7);
+      harm.start(now);
+      osc.stop(now + 3.9);
+      harm.stop(now + 2.3);
     };
     chime();
-    chimeTimer = setInterval(chime, 2900);
+    chimeTimer = setInterval(chime, 2600);
     if (trackSub) trackSub.textContent = 'Playing Sweet Breeze & Chimes';
     setPlayUi(true);
   };
 
-  const savedUrl = localStorage.getItem(YT_KEY) || '';
-  if (savedUrl && ytInput) ytInput.value = savedUrl;
-  if (savedUrl && trackSub) trackSub.textContent = 'Custom YouTube Link Ready · Click Play';
-
   playBtn.addEventListener('click', () => {
     if (playing) {
       stopAll();
-      if (trackSub) trackSub.textContent = localStorage.getItem(YT_KEY) ? 'Paused · Custom YouTube Audio' : 'Paused · Click Play';
+      if (trackSub) trackSub.textContent = 'Paused · Click Play';
       return;
     }
-    const ytId = parseYtId(localStorage.getItem(YT_KEY));
-    if (ytId && ytMount) {
-      ytMount.innerHTML = `<iframe width="1" height="1" src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}" allow="autoplay"></iframe>`;
-      if (trackSub) trackSub.textContent = `Playing YouTube · ${ytId}`;
-      setPlayUi(true);
-    } else {
-      startWebAudioAmbient();
-    }
+    startWebAudioAmbient();
   });
+}
 
-  ytToggle?.addEventListener('click', () => {
-    if (!ytBar) return;
-    ytBar.hidden = !ytBar.hidden;
-    if (!ytBar.hidden) ytInput?.focus();
+/* ---- 5b. Right-Dock Hover Focus (Overshadow Background on App Hover) ---- */
+function initDockHoverDim() {
+  const dock = document.getElementById('dock');
+  if (!dock) return;
+  const setDim = (on) => document.body.classList.toggle('rt-dock-hover', on);
+  dock.addEventListener('pointerover', (e) => {
+    if (e.target.closest('.tile')) setDim(true);
   });
-
-  ytBar?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const val = (ytInput?.value || '').trim();
-    const ytId = parseYtId(val);
-    if (!ytId) {
-      if (trackSub) trackSub.textContent = 'Invalid YouTube URL — paste watch?v= or youtu.be link';
-      return;
+  dock.addEventListener('pointerout', (e) => {
+    if (!dock.contains(e.relatedTarget) || !e.relatedTarget?.closest('.tile')) {
+      setDim(false);
     }
-    localStorage.setItem(YT_KEY, val);
-    ytBar.hidden = true;
-    stopAll();
-    if (ytMount) {
-      ytMount.innerHTML = `<iframe width="1" height="1" src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}" allow="autoplay"></iframe>`;
-    }
-    if (trackSub) trackSub.textContent = `Playing YouTube · ${ytId}`;
-    setPlayUi(true);
   });
+  dock.addEventListener('pointerleave', () => setDim(false));
 }
 
 /* ---- 6. Dynamic Recent Used Sites Capsule Strip ---- */
@@ -433,6 +432,7 @@ function init() {
   initClickRipple();
   initAiDrawer();
   initAmbientSound();
+  initDockHoverDim();
   initDynamicRecents();
 
   window.addEventListener('rafsantab:mode', (e) => updateModeCopy(e.detail));
